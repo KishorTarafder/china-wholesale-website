@@ -95,7 +95,7 @@ export const ClientLogos: React.FC = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-secondary dark:text-white mb-6">
-            Trusted by <span className="bg-gradient-to-r from-brand-primary to-red-600 bg-clip-text text-transparent">200+ Businesses</span>
+            Trusted by <span className="text-gradient">200+ Businesses</span>
           </h2>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-100 max-w-3xl mx-auto leading-relaxed">
             From startups to established enterprises, businesses across Bangladesh rely on us for their sourcing needs.

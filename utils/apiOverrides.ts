@@ -10,11 +10,13 @@
 
 // Feature flags to control API behavior
 export const API_FEATURES = {
-  // Disable statistics API calls (shows fallback values only)
+  // Disable statistics and client logos API calls (shows fallback values only)
   ENABLE_STATISTICS_API: false,
+  ENABLE_CLIENT_LOGOS_API: false,
   
-  // Disable error toasts for statistics endpoints
+  // Disable error toasts for disabled features
   SHOW_STATISTICS_ERRORS: false,
+  SHOW_CLIENT_LOGOS_ERRORS: false,
   
   // Enable other API endpoints
   ENABLE_CONTACT_API: true,

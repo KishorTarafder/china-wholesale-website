@@ -271,7 +271,7 @@ export const Contact13: React.FC = () => {
             {/* Embedded Map */}
             <div className="relative h-64 md:h-80 bg-gray-100">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.0847!2d90.3623!3d23.7985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDQ3JzU0LjYiTiA5MMKwMjEnNDQuMyJF!5e0!3m2!1sen!2sbd!4v1234567890!5m2!1sen!2sbd"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3649.6868809683033!2d90.3635963!3d23.829731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c11a5ce79c81%3A0x654cd39f0f39ce02!2sCosmic%20Bags!5e0!3m2!1sen!2sbd!4v1755554290414!5m2!1sen!2sbd"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

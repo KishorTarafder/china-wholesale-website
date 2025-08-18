@@ -22,6 +22,7 @@ import {
   type ClientsResponse,
   type HealthResponse 
 } from './apiConfig';
+import { API_FEATURES } from './apiOverrides';
 
 /**
  * API Client Configuration
@@ -96,6 +97,7 @@ apiClient.interceptors.request.use(
 /**
  * Response Interceptor
  * Handles global error responses and success logging
+ * Respects feature flags to avoid showing errors for disabled features
  */
 apiClient.interceptors.response.use(
   (response: AxiosResponse) => {
@@ -109,36 +111,55 @@ apiClient.interceptors.response.use(
   (error) => {
     console.error('❌ Response Error:', error);
     
-    // Handle different error types
-    if (error.response) {
-      // Server responded with error status
-      const status = error.response.status;
-      const message = error.response.data?.message || 'An error occurred';
-      
-      switch (status) {
-        case 401:
-          toast.error('Authentication required. Please log in.');
-          // Redirect to login or clear auth state
-          localStorage.removeItem('auth_token');
-          break;
-        case 403:
-          toast.error('Access denied. You do not have permission.');
-          break;
-        case 404:
-          toast.error('Resource not found.');
-          break;
-        case 500:
-          toast.error('Server error. Please try again later.');
-          break;
-        default:
-          toast.error(message);
+    // Check if this is a statistics-related endpoint (which might be disabled)
+    const isStatisticsEndpoint = error.config?.url?.includes('/statistics') || 
+                                error.config?.url?.includes('/clients') ||
+                                error.config?.url?.includes('/satisfaction');
+    
+    // Only show error toasts if the feature is enabled or it's not a statistics endpoint
+    const shouldShowError = !isStatisticsEndpoint || API_FEATURES.ENABLE_STATISTICS_API;
+    
+    if (shouldShowError) {
+      // Handle different error types
+      if (error.response) {
+        // Server responded with error status
+        const status = error.response.status;
+        const message = error.response.data?.message || 'An error occurred';
+        
+        switch (status) {
+          case 401:
+            toast.error('Authentication required. Please log in.');
+            // Redirect to login or clear auth state
+            localStorage.removeItem('auth_token');
+            break;
+          case 403:
+            toast.error('Access denied. You do not have permission.');
+            break;
+          case 404:
+            toast.error('Resource not found.');
+            break;
+          case 500:
+            toast.error('Server error. Please try again later.');
+            break;
+          default:
+            toast.error(message);
+        }
+      } else if (error.request) {
+        // Network error - only show if feature is enabled
+        if (API_FEATURES.ENABLE_STATISTICS_API) {
+          toast.error('Network error. Please check your connection.');
+        } else {
+          console.warn('Network error suppressed for disabled feature:', error.config?.url);
+        }
+      } else {
+        // Other error
+        toast.error('An unexpected error occurred.');
       }
-    } else if (error.request) {
-      // Network error
-      toast.error('Network error. Please check your connection.');
     } else {
-      // Other error
-      toast.error('An unexpected error occurred.');
+      // Log suppressed errors in development
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('🚫 Error toast suppressed for disabled feature:', error.config?.url);
+      }
     }
     
     return Promise.reject(error);
@@ -209,6 +230,12 @@ export const healthCheck = async (): Promise<HealthCheckResponse> => {
  * Falls back to 96% if API fails
  */
 export const getClientSatisfaction = async (): Promise<number> => {
+  // Skip API calls if disabled by feature flag
+  if (!API_FEATURES.ENABLE_STATISTICS_API) {
+    console.log('📊 Client satisfaction API disabled - using fallback (96%)');
+    return FALLBACK_VALUES.CLIENT_SATISFACTION;
+  }
+
   try {
     // Check cache first
     const cached = getCache(CACHE_CONFIG.KEYS.CLIENT_SATISFACTION);
@@ -240,6 +267,19 @@ export const getClientSatisfaction = async (): Promise<number> => {
  * Returns all stats with fallbacks for any that fail
  */
 export const getAllStatistics = async (): Promise<StatisticsResponse> => {
+  // Skip API calls if disabled by feature flag
+  if (!API_FEATURES.ENABLE_STATISTICS_API) {
+    console.log('📊 Statistics API disabled - using fallback values');
+    return {
+      clientSatisfaction: FALLBACK_VALUES.CLIENT_SATISFACTION,
+      totalClients: FALLBACK_VALUES.TOTAL_CLIENTS,
+      ordersDelivered: FALLBACK_VALUES.ORDERS_DELIVERED,
+      averageDelivery: FALLBACK_VALUES.AVERAGE_DELIVERY,
+      verifiedSuppliers: FALLBACK_VALUES.VERIFIED_SUPPLIERS,
+      qualityGuarantee: FALLBACK_VALUES.QUALITY_GUARANTEE,
+    };
+  }
+
   try {
     // Check cache first
     const cached = getCache(CACHE_CONFIG.KEYS.STATISTICS);
@@ -511,6 +551,12 @@ export const getCurrentUser = async (): Promise<any> => {
  * Falls back to default client list if API fails
  */
 export const getClientLogos = async (): Promise<ClientData[]> => {
+  // Skip API calls if disabled by feature flag
+  if (!API_FEATURES.ENABLE_CLIENT_LOGOS_API) {
+    console.log('🖼️ Client logos API disabled - using fallback values');
+    return FALLBACK_VALUES.CLIENTS;
+  }
+
   try {
     // Check cache first
     const cached = getCache('client_logos');
@@ -542,6 +588,12 @@ export const getClientLogos = async (): Promise<ClientData[]> => {
  * Falls back to default client list if API fails
  */
 export const getFeaturedClients = async (): Promise<ClientData[]> => {
+  // Skip API calls if disabled by feature flag
+  if (!API_FEATURES.ENABLE_CLIENT_LOGOS_API) {
+    console.log('🖼️ Featured clients API disabled - using fallback values');
+    return FALLBACK_VALUES.CLIENTS.slice(0, 8);
+  }
+
   try {
     const cached = getCache('featured_clients');
     if (cached !== null) {
@@ -571,6 +623,12 @@ export const getFeaturedClients = async (): Promise<ClientData[]> => {
  * Falls back to default industries if API fails
  */
 export const getIndustries = async (): Promise<string[]> => {
+  // Skip API calls if disabled by feature flag
+  if (!API_FEATURES.ENABLE_CLIENT_LOGOS_API) {
+    console.log('🏭 Industries API disabled - using fallback values');
+    return FALLBACK_VALUES.INDUSTRIES;
+  }
+
   try {
     const cached = getCache('industries');
     if (cached !== null) {
