@@ -93,7 +93,7 @@ export const Header46: React.FC = () => {
   return (
     <section 
       ref={ref} 
-      className="section-lg bg-gradient-to-br from-gray-50 to-white relative overflow-hidden"
+      className="section-lg bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 relative overflow-hidden"
     >
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
@@ -111,7 +111,7 @@ export const Header46: React.FC = () => {
           
           {/* Badge */}
           <motion.div variants={fadeInUp}>
-            <div className="inline-flex items-center px-4 py-2 bg-brand-primary/10 rounded-full text-brand-primary text-sm font-medium">
+            <div className="inline-flex items-center px-4 py-2 bg-brand-primary/10 dark:bg-blue-500/20 rounded-full text-brand-primary dark:text-blue-400 text-sm font-medium">
               <Headphones className="w-4 h-4 mr-2" />
               Get In Touch
             </div>
@@ -119,12 +119,12 @@ export const Header46: React.FC = () => {
 
           {/* Main Heading */}
           <motion.div variants={fadeInUp} className="space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-secondary leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-secondary dark:text-white leading-tight">
               Let's Start Your 
-              <span className="block text-brand-primary">Sourcing Journey</span>
+              <span className="block text-brand-primary dark:text-blue-400">Sourcing Journey</span>
             </h1>
             
-            <p className="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
               Ready to source your next product from China? Our expert team is here to guide you 
               through every step. Reach out through your preferred communication channel.
             </p>

@@ -128,7 +128,7 @@ export const Contact13: React.FC = () => {
   return (
     <section 
       ref={ref} 
-      className="section bg-gray-50"
+      className="section bg-gray-50 dark:bg-gray-900"
     >
       <div className="container">
         <motion.div
@@ -140,10 +140,10 @@ export const Contact13: React.FC = () => {
           
           {/* Section Header */}
           <motion.div variants={fadeInUp} className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-secondary mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-secondary dark:text-white mb-6">
               Multiple Ways to Reach Us
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
               Choose your preferred method of communication. Our team is ready to assist you 
               with any questions about our sourcing and logistics services.
             </p>
@@ -164,24 +164,24 @@ export const Contact13: React.FC = () => {
                   onClick={contact.action}
                   className="group cursor-pointer"
                 >
-                  <div className="p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 h-full group-hover:border-brand-primary/20">
-                    <div className={`inline-flex p-4 rounded-xl bg-gray-50 ${contact.color} group-hover:scale-110 transition-transform duration-300 mb-6`}>
+                  <div className="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-lg dark:hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 h-full group-hover:border-brand-primary/20 dark:group-hover:border-blue-400/30">
+                    <div className={`inline-flex p-4 rounded-xl bg-gray-50 dark:bg-gray-700 ${contact.color} group-hover:scale-110 transition-transform duration-300 mb-6`}>
                       <Icon size={28} />
                     </div>
                     
-                    <h3 className="text-lg font-semibold text-brand-secondary mb-4 group-hover:text-brand-primary transition-colors">
+                    <h3 className="text-lg font-semibold text-brand-secondary dark:text-white mb-4 group-hover:text-brand-primary dark:group-hover:text-blue-400 transition-colors">
                       {contact.title}
                     </h3>
                     
                     <div className="space-y-2">
                       {contact.details.map((detail, idx) => (
-                        <p key={idx} className={`text-sm ${idx === 0 ? 'font-semibold text-brand-secondary' : 'text-gray-600'}`}>
+                        <p key={idx} className={`text-sm ${idx === 0 ? 'font-semibold text-brand-secondary dark:text-gray-200' : 'text-gray-600 dark:text-gray-400'}`}>
                           {detail}
                         </p>
                       ))}
                     </div>
 
-                    <div className="mt-6 flex items-center text-brand-primary text-sm font-medium group-hover:translate-x-1 transition-transform">
+                    <div className="mt-6 flex items-center text-brand-primary dark:text-blue-400 text-sm font-medium group-hover:translate-x-1 transition-transform">
                       Contact Now
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </div>
@@ -195,25 +195,25 @@ export const Contact13: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             
             {/* Business Hours */}
-            <motion.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+            <motion.div variants={fadeInUp} className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-8">
               <div className="flex items-center mb-6">
-                <Clock className="w-6 h-6 text-brand-primary mr-3" />
-                <h3 className="text-xl font-semibold text-brand-secondary">Business Hours</h3>
+                <Clock className="w-6 h-6 text-brand-primary dark:text-blue-400 mr-3" />
+                <h3 className="text-xl font-semibold text-brand-secondary dark:text-white">Business Hours</h3>
               </div>
               
               <div className="space-y-4">
                 {businessHours.map((schedule, index) => (
-                  <div key={index} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-b-0">
+                  <div key={index} className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
                     <div>
-                      <p className="font-medium text-brand-secondary">{schedule.day}</p>
-                      <p className="text-sm text-gray-600">{schedule.time}</p>
+                      <p className="font-medium text-brand-secondary dark:text-gray-200">{schedule.day}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">{schedule.time}</p>
                     </div>
                     <div className={`px-3 py-1 rounded-full text-xs font-medium ${
                       schedule.status === 'Open' 
-                        ? 'bg-green-100 text-green-700'
+                        ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
                         : schedule.status === 'Limited'
-                        ? 'bg-yellow-100 text-yellow-700'
-                        : 'bg-gray-100 text-gray-700'
+                        ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400'
+                        : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
                     }`}>
                       {schedule.status}
                     </div>
@@ -221,49 +221,49 @@ export const Contact13: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-6 p-4 bg-brand-primary/5 rounded-lg">
-                <p className="text-sm text-brand-primary font-medium">
+              <div className="mt-6 p-4 bg-brand-primary/5 dark:bg-blue-500/10 rounded-lg">
+                <p className="text-sm text-brand-primary dark:text-blue-400 font-medium">
                   📞 Emergency Support: WhatsApp available 24/7 for urgent inquiries
                 </p>
               </div>
             </motion.div>
 
             {/* Certifications & Trust Indicators */}
-            <motion.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+            <motion.div variants={fadeInUp} className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-8">
               <div className="flex items-center mb-6">
-                <Shield className="w-6 h-6 text-brand-primary mr-3" />
-                <h3 className="text-xl font-semibold text-brand-secondary">Licensed & Certified</h3>
+                <Shield className="w-6 h-6 text-brand-primary dark:text-blue-400 mr-3" />
+                <h3 className="text-xl font-semibold text-brand-secondary dark:text-white">Licensed & Certified</h3>
               </div>
               
               <div className="space-y-4">
                 {certifications.map((cert, index) => (
                   <div key={index} className="flex items-center">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">{cert}</p>
+                    <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mr-3 flex-shrink-0" />
+                    <p className="text-gray-700 dark:text-gray-300">{cert}</p>
                   </div>
                 ))}
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-4 text-center">
-                <div className="p-4 bg-gray-50 rounded-lg">
-                  <Users className="w-6 h-6 text-brand-primary mx-auto mb-2" />
-                  <p className="text-2xl font-bold text-brand-secondary">200+</p>
-                  <p className="text-sm text-gray-600">Happy Clients</p>
+                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <Users className="w-6 h-6 text-brand-primary dark:text-blue-400 mx-auto mb-2" />
+                  <p className="text-2xl font-bold text-brand-secondary dark:text-white">200+</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Happy Clients</p>
                 </div>
-                <div className="p-4 bg-gray-50 rounded-lg">
-                  <Building className="w-6 h-6 text-brand-primary mx-auto mb-2" />
-                  <p className="text-2xl font-bold text-brand-secondary">3+</p>
-                  <p className="text-sm text-gray-600">Years Experience</p>
+                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <Building className="w-6 h-6 text-brand-primary dark:text-blue-400 mx-auto mb-2" />
+                  <p className="text-2xl font-bold text-brand-secondary dark:text-white">3+</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Years Experience</p>
                 </div>
               </div>
             </motion.div>
           </div>
 
           {/* Map Section */}
-          <motion.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="p-8 border-b border-gray-100">
-              <h3 className="text-xl font-semibold text-brand-secondary mb-2">Visit Our Office</h3>
-              <p className="text-gray-600">
+          <motion.div variants={fadeInUp} className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div className="p-8 border-b border-gray-100 dark:border-gray-700">
+              <h3 className="text-xl font-semibold text-brand-secondary dark:text-white mb-2">Visit Our Office</h3>
+              <p className="text-gray-600 dark:text-gray-300">
                 Come visit us in person for a detailed consultation about your sourcing needs.
               </p>
             </div>
@@ -282,12 +282,12 @@ export const Contact13: React.FC = () => {
               />
               
               {/* Map Overlay */}
-              <div className="absolute bottom-4 left-4 bg-white p-4 rounded-lg shadow-lg max-w-xs">
+              <div className="absolute bottom-4 left-4 bg-white dark:bg-gray-800 p-4 rounded-lg shadow-lg max-w-xs border dark:border-gray-700">
                 <div className="flex items-start">
-                  <MapPin className="w-5 h-5 text-brand-primary mr-3 mt-1 flex-shrink-0" />
+                  <MapPin className="w-5 h-5 text-brand-primary dark:text-blue-400 mr-3 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-brand-secondary text-sm">China Wholesale</p>
-                    <p className="text-xs text-gray-600">
+                    <p className="font-semibold text-brand-secondary dark:text-white text-sm">China Wholesale</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">
                       3rd Floor, Ramzannessa Super Market<br />
                       Pallabi, Mirpur 12, Dhaka
                     </p>

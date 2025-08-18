@@ -73,13 +73,13 @@ const ContactPage: React.FC = () => {
       <Contact13 />
       
       {/* Main Contact Form */}
-      <section id="quote" className="section bg-white">
+      <section id="quote" className="section bg-white dark:bg-gray-900">
         <div className="container">
           <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-secondary mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-secondary dark:text-white mb-6">
               Ready to Start Sourcing?
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
               Fill out the form below with your requirements and we'll get back to you 
               within 24 hours with a detailed quote and consultation.
             </p>
