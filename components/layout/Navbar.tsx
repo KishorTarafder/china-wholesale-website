@@ -58,16 +58,7 @@ const navigationItems = [
       { label: 'All Services', href: '/services' },
     ],
   },
-  {
-    label: 'How We Work',
-    href: '/how-we-work',
-    submenu: [
-      { label: 'Our Process', href: '/how-we-work#process' },
-      { label: 'Quality Assurance', href: '/how-we-work#quality' },
-      { label: 'Timeline & Delivery', href: '/how-we-work#timeline' },
-      { label: 'Success Stories', href: '/how-we-work#testimonials' },
-    ],
-  },
+
   {
     label: 'Contact',
     href: '/contact',
@@ -254,7 +245,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-2">
             {navigationItems.map((item) => (
               <div
                 key={item.label}
@@ -267,31 +258,35 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
                   <button
                     onClick={() => handleSmoothScroll(item.href)}
                     className={`
-                      flex items-center space-x-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 group
+                      flex items-center space-x-1 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 group relative overflow-hidden
                       ${isNavItemActive(item.href)
-                        ? 'text-brand-primary bg-brand-primary/10'
-                        : 'text-gray-700 hover:text-brand-primary hover:bg-gray-50'
+                        ? 'text-white bg-brand-primary shadow-lg scale-105'
+                        : 'text-gray-700 hover:text-brand-primary hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 dark:text-gray-300 dark:hover:text-brand-primary dark:hover:bg-gray-800/50'
                       }
                     `}
                   >
-                    <span>{item.label}</span>
-                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 opacity-70 group-hover:opacity-100 ${
-                      activeDropdown === item.label ? 'rotate-180' : ''
+                    <span className="relative z-10">{item.label}</span>
+                    <ChevronDown className={`w-4 h-4 transition-all duration-300 relative z-10 ${
+                      activeDropdown === item.label ? 'rotate-180 text-brand-primary' : 'opacity-70 group-hover:opacity-100'
                     }`} />
+                    {/* Hover gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-brand-primary/5 to-brand-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </button>
                 ) : (
                   // Regular menu item
                   <button
                     onClick={() => handleSmoothScroll(item.href)}
                     className={`
-                      px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+                      px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 relative overflow-hidden group
                       ${isNavItemActive(item.href)
-                        ? 'text-brand-primary bg-brand-primary/10'
-                        : 'text-gray-700 hover:text-brand-primary hover:bg-gray-50'
+                        ? 'text-white bg-brand-primary shadow-lg scale-105'
+                        : 'text-gray-700 hover:text-brand-primary hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 dark:text-gray-300 dark:hover:text-brand-primary dark:hover:bg-gray-800/50'
                       }
                     `}
                   >
-                    {item.label}
+                    <span className="relative z-10">{item.label}</span>
+                    {/* Hover gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-brand-primary/5 to-brand-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </button>
                 )}
 
@@ -300,20 +295,25 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
                   <AnimatePresence>
                     {activeDropdown === item.label && (
                       <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-gray-800/95 rounded-xl shadow-lg border border-gray-100 dark:border-gray-600/50 py-2 z-50 dark:shadow-gray-900/50"
+                        initial={{ opacity: 0, y: 15, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 15, scale: 0.95 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        className="absolute top-full left-0 mt-3 w-64 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-200/50 dark:border-gray-600/30 py-3 z-50 overflow-hidden"
                       >
-                        {item.submenu.map((subItem) => (
-                          <button
+                        <div className="absolute inset-0 bg-gradient-to-b from-white/50 to-transparent dark:from-gray-700/20 dark:to-transparent"></div>
+                        {item.submenu.map((subItem, index) => (
+                          <motion.button
                             key={subItem.label}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.05, duration: 0.2 }}
                             onClick={() => handleSmoothScroll(subItem.href)}
-                            className="block w-full text-left px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:text-brand-primary hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-200"
+                            className="relative block w-full text-left px-5 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-brand-primary hover:bg-gradient-to-r hover:from-brand-primary/10 hover:to-brand-primary/5 dark:hover:bg-gray-700/30 transition-all duration-300 group"
                           >
-                            {subItem.label}
-                          </button>
+                            <span className="relative z-10">{subItem.label}</span>
+                            <div className="absolute left-0 top-0 h-full w-1 bg-brand-primary scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top"></div>
+                          </motion.button>
                         ))}
                       </motion.div>
                     )}
@@ -324,34 +324,25 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
           </div>
 
           {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex items-center space-x-3">
-            {/* Phone Button */}
-            <button
-              onClick={() => window.open('tel:+8801XXXXXXXXX', '_self')}
-              className="flex items-center space-x-2 px-4 py-2 text-sm font-medium text-gray-700 hover:text-brand-primary dark:text-gray-300 dark:hover:text-brand-primary transition-colors duration-200"
-            >
-              <Phone className="w-4 h-4" />
-              <span className="hidden xl:block">Call Us</span>
-            </button>
-
+          <div className="hidden lg:flex items-center space-x-4">
             {/* WhatsApp Button */}
             <button
               onClick={handleWhatsAppContact}
-              className="flex items-center space-x-2 px-4 py-2 text-sm font-medium text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 transition-colors duration-200"
+              className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-green-600 hover:text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:text-green-300 dark:hover:bg-green-900/20 transition-all duration-200"
             >
               <MessageCircle className="w-4 h-4" />
               <span className="hidden xl:block">WhatsApp</span>
             </button>
 
             {/* Theme Toggle */}
-            <div className="flex items-center">
+            <div className="flex items-center px-2">
               <ThemeToggle variant="minimal" size="md" />
             </div>
 
             {/* Primary CTA */}
             <Link
               href="/service-query-form"
-              className="btn-primary flex items-center space-x-2 text-sm"
+              className="btn-primary flex items-center space-x-2 text-sm ml-2"
             >
               <span>Get Quote</span>
               <ArrowRight className="w-4 h-4" />
