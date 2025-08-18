@@ -2,7 +2,7 @@
  * API Utility Service for China Wholesale Website
  * 
  * This file handles all API communications with the backend services.
- * Currently configured with demo endpoint: https://chwh.store/backend/api/health
+ * All endpoints and configuration are managed in apiConfig.ts for easy maintenance.
  * 
  * @author China Wholesale Dev Team
  * @version 1.0.0
@@ -10,25 +10,61 @@
 
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import toast from 'react-hot-toast';
-
-// API Configuration
-const API_BASE_URL =
-  (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_API_URL) ||
-  'https://chwh.store/backend/api';
-const REQUEST_TIMEOUT = 10000; // 10 seconds
+import { 
+  API_CONFIG, 
+  API_ENDPOINTS, 
+  FALLBACK_VALUES, 
+  ERROR_CONFIG,
+  CACHE_CONFIG,
+  type ApiResponse,
+  type StatisticsResponse,
+  type HealthResponse 
+} from './apiConfig';
 
 /**
  * API Client Configuration
  * Creates an axios instance with default headers and interceptors
  */
 const apiClient: AxiosInstance = axios.create({
-  baseURL: API_BASE_URL,
-  timeout: REQUEST_TIMEOUT,
-  headers: {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-  },
+  baseURL: API_CONFIG.BASE_URL,
+  timeout: API_CONFIG.TIMEOUT,
+  headers: API_CONFIG.HEADERS,
 });
+
+// Simple in-memory cache for API responses
+const cache = new Map<string, { data: any; timestamp: number; duration: number }>();
+
+/**
+ * Cache Helper Functions
+ */
+const setCache = (key: string, data: any, duration: number = CACHE_CONFIG.DURATIONS.STATISTICS) => {
+  cache.set(key, {
+    data,
+    timestamp: Date.now(),
+    duration,
+  });
+};
+
+const getCache = (key: string): any | null => {
+  const cached = cache.get(key);
+  if (!cached) return null;
+  
+  const now = Date.now();
+  if (now - cached.timestamp > cached.duration) {
+    cache.delete(key);
+    return null;
+  }
+  
+  return cached.data;
+};
+
+const clearCache = (key?: string) => {
+  if (key) {
+    cache.delete(key);
+  } else {
+    cache.clear();
+  }
+};
 
 /**
  * Request Interceptor
@@ -108,15 +144,8 @@ apiClient.interceptors.response.use(
 );
 
 /**
- * API Response Types
+ * API Response Types (Additional types not in config)
  */
-export interface ApiResponse<T = any> {
-  success: boolean;
-  data: T;
-  message?: string;
-  errors?: string[];
-}
-
 export interface HealthCheckResponse {
   status: string;
   timestamp: string;
@@ -162,10 +191,149 @@ export interface QuoteRequestData {
  */
 export const healthCheck = async (): Promise<HealthCheckResponse> => {
   try {
-    const response = await apiClient.get<HealthCheckResponse>('/health');
+    const response = await apiClient.get<HealthCheckResponse>(API_ENDPOINTS.HEALTH);
     return response.data;
   } catch (error) {
     throw new Error('Health check failed');
+  }
+};
+
+/**
+ * Statistics API Functions
+ */
+
+/**
+ * Get Client Satisfaction Rate
+ * Falls back to 96% if API fails
+ */
+export const getClientSatisfaction = async (): Promise<number> => {
+  try {
+    // Check cache first
+    const cached = getCache(CACHE_CONFIG.KEYS.CLIENT_SATISFACTION);
+    if (cached !== null) {
+      return cached;
+    }
+
+    const response = await apiClient.get<ApiResponse<{ satisfaction: number }>>(
+      API_ENDPOINTS.STATS.CLIENT_SATISFACTION
+    );
+
+    if (response.data.success && response.data.data.satisfaction) {
+      const satisfaction = response.data.data.satisfaction;
+      // Cache the result
+      setCache(CACHE_CONFIG.KEYS.CLIENT_SATISFACTION, satisfaction, CACHE_CONFIG.DURATIONS.STATISTICS);
+      return satisfaction;
+    }
+
+    // Fallback to default value
+    return FALLBACK_VALUES.CLIENT_SATISFACTION;
+  } catch (error) {
+    console.warn('Failed to fetch client satisfaction, using fallback:', error);
+    return FALLBACK_VALUES.CLIENT_SATISFACTION;
+  }
+};
+
+/**
+ * Get All Statistics
+ * Returns all stats with fallbacks for any that fail
+ */
+export const getAllStatistics = async (): Promise<StatisticsResponse> => {
+  try {
+    // Check cache first
+    const cached = getCache(CACHE_CONFIG.KEYS.STATISTICS);
+    if (cached !== null) {
+      return cached;
+    }
+
+    const response = await apiClient.get<ApiResponse<StatisticsResponse>>(
+      API_ENDPOINTS.STATS.ALL_STATS
+    );
+
+    if (response.data.success && response.data.data) {
+      const stats = response.data.data;
+      // Cache the result
+      setCache(CACHE_CONFIG.KEYS.STATISTICS, stats, CACHE_CONFIG.DURATIONS.STATISTICS);
+      return stats;
+    }
+
+    // Fallback to default values
+    return {
+      clientSatisfaction: FALLBACK_VALUES.CLIENT_SATISFACTION,
+      totalClients: FALLBACK_VALUES.TOTAL_CLIENTS,
+      ordersDelivered: FALLBACK_VALUES.ORDERS_DELIVERED,
+      averageDelivery: FALLBACK_VALUES.AVERAGE_DELIVERY,
+      verifiedSuppliers: FALLBACK_VALUES.VERIFIED_SUPPLIERS,
+      qualityGuarantee: FALLBACK_VALUES.QUALITY_GUARANTEE,
+    };
+  } catch (error) {
+    console.warn('Failed to fetch statistics, using fallbacks:', error);
+    // Return fallback values
+    return {
+      clientSatisfaction: FALLBACK_VALUES.CLIENT_SATISFACTION,
+      totalClients: FALLBACK_VALUES.TOTAL_CLIENTS,
+      ordersDelivered: FALLBACK_VALUES.ORDERS_DELIVERED,
+      averageDelivery: FALLBACK_VALUES.AVERAGE_DELIVERY,
+      verifiedSuppliers: FALLBACK_VALUES.VERIFIED_SUPPLIERS,
+      qualityGuarantee: FALLBACK_VALUES.QUALITY_GUARANTEE,
+    };
+  }
+};
+
+/**
+ * Get Individual Statistics with Fallbacks
+ */
+export const getTotalClients = async (): Promise<number> => {
+  try {
+    const response = await apiClient.get<ApiResponse<{ total: number }>>(
+      API_ENDPOINTS.STATS.TOTAL_CLIENTS
+    );
+    return response.data.success ? response.data.data.total : FALLBACK_VALUES.TOTAL_CLIENTS;
+  } catch (error) {
+    return FALLBACK_VALUES.TOTAL_CLIENTS;
+  }
+};
+
+export const getOrdersDelivered = async (): Promise<number> => {
+  try {
+    const response = await apiClient.get<ApiResponse<{ total: number }>>(
+      API_ENDPOINTS.STATS.ORDERS_DELIVERED
+    );
+    return response.data.success ? response.data.data.total : FALLBACK_VALUES.ORDERS_DELIVERED;
+  } catch (error) {
+    return FALLBACK_VALUES.ORDERS_DELIVERED;
+  }
+};
+
+export const getAverageDelivery = async (): Promise<number> => {
+  try {
+    const response = await apiClient.get<ApiResponse<{ days: number }>>(
+      API_ENDPOINTS.STATS.AVERAGE_DELIVERY
+    );
+    return response.data.success ? response.data.data.days : FALLBACK_VALUES.AVERAGE_DELIVERY;
+  } catch (error) {
+    return FALLBACK_VALUES.AVERAGE_DELIVERY;
+  }
+};
+
+export const getVerifiedSuppliers = async (): Promise<number> => {
+  try {
+    const response = await apiClient.get<ApiResponse<{ total: number }>>(
+      API_ENDPOINTS.STATS.VERIFIED_SUPPLIERS
+    );
+    return response.data.success ? response.data.data.total : FALLBACK_VALUES.VERIFIED_SUPPLIERS;
+  } catch (error) {
+    return FALLBACK_VALUES.VERIFIED_SUPPLIERS;
+  }
+};
+
+export const getQualityGuarantee = async (): Promise<number> => {
+  try {
+    const response = await apiClient.get<ApiResponse<{ percentage: number }>>(
+      API_ENDPOINTS.STATS.QUALITY_GUARANTEE
+    );
+    return response.data.success ? response.data.data.percentage : FALLBACK_VALUES.QUALITY_GUARANTEE;
+  } catch (error) {
+    return FALLBACK_VALUES.QUALITY_GUARANTEE;
   }
 };
 
@@ -338,19 +506,47 @@ export const getCurrentUser = async (): Promise<any> => {
 export { apiClient };
 
 /**
+ * Cache management utilities
+ */
+export const cacheUtils = {
+  clear: clearCache,
+  get: getCache,
+  set: setCache,
+};
+
+/**
  * Default export for common usage
  */
 const api = {
+  // Core
   healthCheck,
+  
+  // Statistics
+  getClientSatisfaction,
+  getAllStatistics,
+  getTotalClients,
+  getOrdersDelivered,
+  getAverageDelivery,
+  getVerifiedSuppliers,
+  getQualityGuarantee,
+  
+  // Forms
   submitContactForm,
   submitServiceQuery,
   submitQuoteRequest,
   subscribeNewsletter,
+  
+  // Files
   uploadFile,
+  
+  // Authentication
   login,
   logout,
   isAuthenticated,
   getCurrentUser,
+  
+  // Utilities
+  cache: cacheUtils,
 };
 
 export default api; 

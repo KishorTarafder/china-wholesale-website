@@ -2,6 +2,7 @@
  * Stats Section Component for China Wholesale Website
  * 
  * Displays key statistics and metrics with animated counters
+ * Data is fetched from API with automatic fallbacks
  * 
  * @author China Wholesale Dev Team
  * @version 1.0.0
@@ -21,52 +22,54 @@ import {
 } from 'lucide-react';
 import { StatCard } from '@/components/ui/Card';
 import { useIntersectionObserver, useCounterAnimation } from '@/hooks/useIntersectionObserver';
+import { useStatistics } from '@/hooks/useStatistics';
 
-// Statistics data
-const stats = [
+// Statistics configuration (icons, colors, formatting)
+const statsConfig = [
   {
+    key: 'totalClients' as const,
     icon: Users,
-    value: 200,
     suffix: '+',
     label: 'Happy Clients',
     description: 'Businesses trust our services',
     color: 'text-blue-600',
   },
   {
+    key: 'ordersDelivered' as const,
     icon: Package,
-    value: 50,
     suffix: 'K+',
-    label: 'Orders Delivered',
+    label: 'Orders Delivered', 
     description: 'Successfully completed projects',
     color: 'text-green-600',
+    formatValue: (value: number) => Math.floor(value / 1000), // Convert to K format
   },
   {
+    key: 'averageDelivery' as const,
     icon: Clock,
-    value: 15,
     suffix: ' Days',
     label: 'Average Delivery',
     description: 'From China to Bangladesh',
     color: 'text-orange-600',
   },
   {
+    key: 'clientSatisfaction' as const,
     icon: Star,
-    value: 99,
     suffix: '%',
     label: 'Client Satisfaction',
     description: 'Excellent service rating',
     color: 'text-yellow-600',
   },
   {
+    key: 'verifiedSuppliers' as const,
     icon: Globe,
-    value: 1000,
     suffix: '+',
     label: 'Verified Suppliers',
     description: 'Trusted manufacturing partners',
     color: 'text-purple-600',
   },
   {
+    key: 'qualityGuarantee' as const,
     icon: Shield,
-    value: 100,
     suffix: '%',
     label: 'Quality Guaranteed',
     description: 'Products meet specifications',
@@ -140,6 +143,12 @@ export const Stats: React.FC = () => {
     triggerOnce: true,
   });
 
+  // Fetch statistics from API with fallbacks
+  const { statistics, loading, error, lastUpdated } = useStatistics({
+    autoFetch: true,
+    refreshInterval: 5 * 60 * 1000, // Refresh every 5 minutes
+  });
+
   return (
     <section ref={ref} className="section bg-gray-50 dark:bg-gray-900/50">
       <div className="container">
@@ -153,25 +162,45 @@ export const Stats: React.FC = () => {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-secondary dark:text-white mb-6">
             Our <span className="text-gradient">Track Record</span>
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Numbers that speak for themselves. See why businesses across Bangladesh trust us for their sourcing needs.
           </p>
+          
+          {/* Loading indicator */}
+          {loading && (
+            <div className="mt-4 flex items-center justify-center space-x-2 text-sm text-gray-500">
+              <div className="w-4 h-4 border-2 border-brand-primary border-t-transparent rounded-full animate-spin"></div>
+              <span>Updating statistics...</span>
+            </div>
+          )}
+          
+          {/* Last updated timestamp */}
+          {lastUpdated && !loading && (
+            <div className="mt-4 text-xs text-gray-400">
+              Last updated: {lastUpdated.toLocaleTimeString()}
+            </div>
+          )}
         </motion.div>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {stats.map((stat, index) => (
-            <AnimatedStat
-              key={index}
-              value={stat.value}
-              suffix={stat.suffix}
-              label={stat.label}
-              description={stat.description}
-              icon={stat.icon}
-              color={stat.color}
-              delay={index * 0.1}
-            />
-          ))}
+          {statsConfig.map((config, index) => {
+            const rawValue = statistics[config.key];
+            const displayValue = config.formatValue ? config.formatValue(rawValue) : rawValue;
+            
+            return (
+              <AnimatedStat
+                key={config.key}
+                value={displayValue}
+                suffix={config.suffix}
+                label={config.label}
+                description={config.description}
+                icon={config.icon}
+                color={config.color}
+                delay={index * 0.1}
+              />
+            );
+          })}
         </div>
 
         {/* Achievement Banner */}
