@@ -112,24 +112,24 @@ const AnimatedStat: React.FC<AnimatedStatProps> = ({
       transition={{ duration: 0.6, delay }}
       className="text-center group"
     >
-      <div className="bg-white rounded-2xl p-8 shadow-soft border border-gray-100 hover:shadow-medium transition-all duration-300">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-soft border border-gray-100 dark:border-gray-700 hover:shadow-medium dark:hover:shadow-xl transition-all duration-300">
         {/* Icon */}
-        <div className={`inline-flex items-center justify-center w-16 h-16 ${color} bg-current/10 rounded-xl mb-6 group-hover:scale-110 transition-transform duration-300`}>
+        <div className={`inline-flex items-center justify-center w-16 h-16 ${color} dark:text-blue-400 bg-current/10 dark:bg-current/20 rounded-xl mb-6 group-hover:scale-110 transition-transform duration-300`}>
           <Icon className="w-8 h-8" />
         </div>
 
         {/* Value */}
-        <div className="text-4xl lg:text-5xl font-bold text-brand-secondary mb-2">
+        <div className="text-4xl lg:text-5xl font-bold text-brand-secondary dark:text-white mb-2">
           {Math.floor(count)}{suffix}
         </div>
 
         {/* Label */}
-        <h3 className="text-lg font-semibold text-brand-secondary mb-2">
+        <h3 className="text-lg font-semibold text-brand-secondary dark:text-white mb-2">
           {label}
         </h3>
 
         {/* Description */}
-        <p className="text-gray-600 text-sm">
+        <p className="text-gray-600 dark:text-gray-400 text-sm">
           {description}
         </p>
       </div>
@@ -168,8 +168,8 @@ export const Stats: React.FC = () => {
           
           {/* Loading indicator */}
           {loading && (
-            <div className="mt-4 flex items-center justify-center space-x-2 text-sm text-gray-500">
-              <div className="w-4 h-4 border-2 border-brand-primary border-t-transparent rounded-full animate-spin"></div>
+            <div className="mt-4 flex items-center justify-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+              <div className="w-4 h-4 border-2 border-brand-primary dark:border-blue-400 border-t-transparent rounded-full animate-spin"></div>
               <span>Updating statistics...</span>
             </div>
           )}
