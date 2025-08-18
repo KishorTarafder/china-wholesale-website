@@ -218,9 +218,9 @@ export const WhyChooseUs: React.FC = () => {
             China Wholesale vs Others
           </h3>
           <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
               {/* Features Column */}
-              <div className="bg-gray-50 p-6 space-y-4">
+              <div className="bg-gray-50 p-6 space-y-4 md:col-span-3">
                 <h4 className="font-semibold text-brand-secondary">Features</h4>
                 <div className="space-y-3 text-sm text-gray-600">
                   <div>Supplier Verification</div>
@@ -233,38 +233,38 @@ export const WhyChooseUs: React.FC = () => {
               </div>
 
               {/* China Wholesale Column */}
-              <div className="bg-brand-primary p-6 space-y-4 text-white">
-                <h4 className="font-semibold">China Wholesale</h4>
-                <div className="space-y-3 text-sm">
+              <div className="bg-brand-primary p-6 space-y-4 text-white md:col-span-6">
+                <h4 className="font-bold text-xl">China Wholesale</h4>
+                <div className="space-y-3 text-lg">
                   <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-green-300" />
+                    <CheckCircle className="w-6 h-6 mr-3 text-green-300" />
                     Comprehensive verification
                   </div>
                   <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-green-300" />
+                    <CheckCircle className="w-6 h-6 mr-3 text-green-300" />
                     Pre-shipment inspection
                   </div>
                   <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-green-300" />
+                    <CheckCircle className="w-6 h-6 mr-3 text-green-300" />
                     Local BD team
                   </div>
                   <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-green-300" />
+                    <CheckCircle className="w-6 h-6 mr-3 text-green-300" />
                     No hidden charges
                   </div>
                   <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-green-300" />
+                    <CheckCircle className="w-6 h-6 mr-3 text-green-300" />
                     Flexible payment terms
                   </div>
                   <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-green-300" />
+                    <CheckCircle className="w-6 h-6 mr-3 text-green-300" />
                     Long-term partnership
                   </div>
                 </div>
               </div>
 
               {/* Others Column */}
-              <div className="p-6 space-y-4">
+              <div className="p-6 space-y-4 md:col-span-3">
                 <h4 className="font-semibold text-brand-secondary">Others</h4>
                 <div className="space-y-3 text-sm text-gray-500">
                   <div>Basic verification</div>
