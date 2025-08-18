@@ -37,29 +37,7 @@ import { Button, CTAButton } from '@/components/ui/Button';
 import { StatCard } from '@/components/ui/Card';
 import { useIntersectionObserver, useCounterAnimation } from '@/hooks/useIntersectionObserver';
 
-// Trust indicators data
-const trustIndicators = [
-  {
-    icon: Shield,
-    text: 'Verified Suppliers',
-    description: '1000+ vetted partners',
-  },
-  {
-    icon: Clock,
-    text: '7-15 Days Delivery',
-    description: 'Fast & reliable',
-  },
-  {
-    icon: Users,
-    text: '200+ Happy Clients',
-    description: 'Trusted by businesses',
-  },
-  {
-    icon: Package,
-    text: '50K+ Orders',
-    description: 'Successfully delivered',
-  },
-];
+
 
 // Key statistics for animated counters
 const statistics = [
@@ -383,53 +361,9 @@ export const Hero: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Trust Indicators Bar */}
-        <motion.div
-          variants={fadeInUp}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 lg:mt-20"
-        >
-          <div className="bg-white/80 dark:bg-white/10 dark:backdrop-blur-md dark:border dark:border-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-soft border border-gray-100 shadow-xl transition-all duration-200">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {trustIndicators.map((indicator, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                  transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
-                  className="text-center group"
-                >
-                  <div className="inline-flex items-center justify-center w-12 h-12 bg-brand-primary/10 dark:bg-blue-500/20 text-brand-primary dark:text-blue-400 rounded-xl mb-3 group-hover:bg-brand-primary dark:group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
-                    <indicator.icon className="w-6 h-6" />
-                  </div>
-                  <h4 className="font-semibold text-brand-secondary dark:text-gray-100 text-sm mb-1">
-                    {indicator.text}
-                  </h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {indicator.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.5 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden lg:block"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="flex flex-col items-center space-y-2 text-gray-400"
-          >
-            <span className="text-xs uppercase tracking-wider">Scroll to explore</span>
-            <div className="w-px h-8 bg-gradient-to-b from-gray-400 to-transparent" />
-          </motion.div>
-        </motion.div>
+
+
       </div>
     </section>
   );
