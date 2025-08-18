@@ -35,10 +35,17 @@ const navigationItems = [
     label: 'Home',
     href: '/',
     submenu: [
+<<<<<<< HEAD
       { label: 'Our Services', href: '/#services' },
       { label: 'How We Work', href: '/#how-we-work' },
       { label: 'Why Choose Us', href: '/#why-us' },
       { label: 'About China Wholesale', href: '/#about' },
+=======
+      { label: 'About China Wholesale', href: '/#about' },
+      { label: 'Our Services', href: '/#services' },
+      { label: 'How We Work', href: '/#how-we-work' },
+      { label: 'Why Choose Us', href: '/#why-us' },
+>>>>>>> 3fc584e40c6de6a2a344f8f39c586766c732c0fb
       { label: 'Client Testimonials', href: '/#testimonials' },
       { label: 'Get Quote', href: '/#contact' },
     ],
@@ -263,11 +270,18 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
                 onMouseLeave={() => setActiveDropdown(null)}
               >
                 {item.submenu ? (
+<<<<<<< HEAD
                   // Dropdown menu item with clickable link and integrated chevron
                   <button
                     onClick={() => handleSmoothScroll(item.href)}
                     className={`
                       flex items-center space-x-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 group
+=======
+                  // Dropdown menu item
+                  <button
+                    className={`
+                      flex items-center space-x-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+>>>>>>> 3fc584e40c6de6a2a344f8f39c586766c732c0fb
                       ${isNavItemActive(item.href)
                         ? 'text-brand-primary bg-brand-primary/10'
                         : 'text-gray-700 hover:text-brand-primary hover:bg-gray-50'
@@ -275,7 +289,11 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
                     `}
                   >
                     <span>{item.label}</span>
+<<<<<<< HEAD
                     <ChevronDown className={`w-4 h-4 transition-transform duration-200 opacity-70 group-hover:opacity-100 ${
+=======
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${
+>>>>>>> 3fc584e40c6de6a2a344f8f39c586766c732c0fb
                       activeDropdown === item.label ? 'rotate-180' : ''
                     }`} />
                   </button>
@@ -393,6 +411,7 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
                     variants={menuItemVariants}
                   >
                     {item.submenu ? (
+<<<<<<< HEAD
                       // Mobile dropdown with clickable main link and integrated chevron
                       <div>
                         <div className="flex items-center justify-between">
@@ -424,6 +443,25 @@ export const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
                             }`} />
                           </button>
                         </div>
+=======
+                      // Mobile dropdown
+                      <div>
+                        <button
+                          onClick={() => toggleDropdown(item.label)}
+                          className={`
+                            flex items-center justify-between w-full px-4 py-3 text-left font-medium transition-colors duration-200
+                            ${isNavItemActive(item.href)
+                              ? 'text-brand-primary bg-brand-primary/10'
+                              : 'text-gray-700 hover:text-brand-primary hover:bg-gray-50'
+                            }
+                          `}
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${
+                            activeDropdown === item.label ? 'rotate-180' : ''
+                          }`} />
+                        </button>
+>>>>>>> 3fc584e40c6de6a2a344f8f39c586766c732c0fb
                         
                         <AnimatePresence>
                           {activeDropdown === item.label && (
