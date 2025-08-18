@@ -18,6 +18,8 @@ import {
   CACHE_CONFIG,
   type ApiResponse,
   type StatisticsResponse,
+  type ClientData,
+  type ClientsResponse,
   type HealthResponse 
 } from './apiConfig';
 
@@ -501,6 +503,99 @@ export const getCurrentUser = async (): Promise<any> => {
 };
 
 /**
+ * Client Logos API Functions
+ */
+
+/**
+ * Get All Client Logos
+ * Falls back to default client list if API fails
+ */
+export const getClientLogos = async (): Promise<ClientData[]> => {
+  try {
+    // Check cache first
+    const cached = getCache('client_logos');
+    if (cached !== null) {
+      return cached;
+    }
+
+    const response = await apiClient.get<ApiResponse<ClientsResponse>>(
+      API_ENDPOINTS.CLIENTS.ALL_CLIENTS
+    );
+
+    if (response.data.success && response.data.data.clients) {
+      const clients = response.data.data.clients;
+      // Cache the result for 1 hour
+      setCache('client_logos', clients, 60 * 60 * 1000);
+      return clients;
+    }
+
+    // Fallback to default values
+    return FALLBACK_VALUES.CLIENTS;
+  } catch (error) {
+    console.warn('Failed to fetch client logos, using fallback:', error);
+    return FALLBACK_VALUES.CLIENTS;
+  }
+};
+
+/**
+ * Get Featured Client Logos
+ * Falls back to default client list if API fails
+ */
+export const getFeaturedClients = async (): Promise<ClientData[]> => {
+  try {
+    const cached = getCache('featured_clients');
+    if (cached !== null) {
+      return cached;
+    }
+
+    const response = await apiClient.get<ApiResponse<ClientsResponse>>(
+      API_ENDPOINTS.CLIENTS.FEATURED_CLIENTS
+    );
+
+    if (response.data.success && response.data.data.clients) {
+      const clients = response.data.data.clients;
+      setCache('featured_clients', clients, 60 * 60 * 1000);
+      return clients;
+    }
+
+    // Fallback to first 8 default clients
+    return FALLBACK_VALUES.CLIENTS.slice(0, 8);
+  } catch (error) {
+    console.warn('Failed to fetch featured clients, using fallback:', error);
+    return FALLBACK_VALUES.CLIENTS.slice(0, 8);
+  }
+};
+
+/**
+ * Get Industries Served
+ * Falls back to default industries if API fails
+ */
+export const getIndustries = async (): Promise<string[]> => {
+  try {
+    const cached = getCache('industries');
+    if (cached !== null) {
+      return cached;
+    }
+
+    const response = await apiClient.get<ApiResponse<{ industries: string[] }>>(
+      API_ENDPOINTS.CLIENTS.INDUSTRIES
+    );
+
+    if (response.data.success && response.data.data.industries) {
+      const industries = response.data.data.industries;
+      setCache('industries', industries, 60 * 60 * 1000);
+      return industries;
+    }
+
+    // Fallback to default values
+    return FALLBACK_VALUES.INDUSTRIES;
+  } catch (error) {
+    console.warn('Failed to fetch industries, using fallback:', error);
+    return FALLBACK_VALUES.INDUSTRIES;
+  }
+};
+
+/**
  * Export the configured API client for custom requests
  */
 export { apiClient };
@@ -529,6 +624,11 @@ const api = {
   getAverageDelivery,
   getVerifiedSuppliers,
   getQualityGuarantee,
+  
+  // Client Logos
+  getClientLogos,
+  getFeaturedClients,
+  getIndustries,
   
   // Forms
   submitContactForm,

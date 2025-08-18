@@ -130,63 +130,9 @@ export const Header46: React.FC = () => {
             </p>
           </motion.div>
 
-          {/* Contact Methods Grid */}
-          <motion.div 
-            variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16"
-          >
-            {contactMethods.map((method, index) => {
-              const Icon = method.icon;
-              return (
-                <motion.div
-                  key={method.title}
-                  variants={fadeInUp}
-                  transition={{ delay: index * 0.1 }}
-                  onClick={method.action}
-                  className="group cursor-pointer"
-                >
-                  <div className="p-8 bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 text-center border border-gray-100 group-hover:border-brand-primary/20 group-hover:scale-105">
-                    <div className={`inline-flex p-4 rounded-xl bg-gray-50 ${method.color} group-hover:scale-110 transition-transform duration-300 mb-6`}>
-                      <Icon size={32} />
-                    </div>
-                    <h3 className="text-xl font-semibold text-brand-secondary mb-3 group-hover:text-brand-primary transition-colors">
-                      {method.title}
-                    </h3>
-                    <p className="text-gray-600 mb-4 text-sm">
-                      {method.description}
-                    </p>
-                    <p className="text-brand-primary font-semibold text-sm">
-                      {method.value}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
 
-          {/* Business Hours */}
-          <motion.div variants={fadeInUp} className="mt-16">
-            <div className="p-8 bg-white rounded-2xl shadow-sm border border-gray-100 max-w-2xl mx-auto">
-              <div className="flex items-center justify-center mb-6">
-                <Clock className="w-6 h-6 text-brand-primary mr-3" />
-                <h3 className="text-xl font-semibold text-brand-secondary">Business Hours</h3>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
-                <div>
-                  <h4 className="font-semibold text-brand-secondary mb-2">Office Hours</h4>
-                  <p className="text-gray-600 text-sm">Sunday - Thursday</p>
-                  <p className="text-brand-primary font-semibold">9:00 AM - 6:00 PM (BST)</p>
-                </div>
-                
-                <div>
-                  <h4 className="font-semibold text-brand-secondary mb-2">WhatsApp Support</h4>
-                  <p className="text-gray-600 text-sm">Available Daily</p>
-                  <p className="text-brand-primary font-semibold">24/7 Response</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+
+
 
           {/* Office Location */}
           <motion.div variants={fadeInUp} className="pt-8">

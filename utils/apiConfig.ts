@@ -90,6 +90,14 @@ export const API_ENDPOINTS = {
     REPORTS: '/analytics/reports',
     INSIGHTS: '/analytics/insights',
   },
+  
+  // Client Logos and Partners
+  CLIENTS: {
+    ALL_CLIENTS: '/clients/all',
+    FEATURED_CLIENTS: '/clients/featured',
+    CLIENT_DETAILS: '/clients/details',
+    INDUSTRIES: '/clients/industries',
+  },
 };
 
 // =============================================================================
@@ -104,6 +112,31 @@ export const FALLBACK_VALUES = {
   AVERAGE_DELIVERY: 15,
   VERIFIED_SUPPLIERS: 1000,
   QUALITY_GUARANTEE: 100,
+  
+  // Client logos fallbacks when API fails
+  CLIENTS: [
+    { name: 'M.S. Traders', logo: 'MS', industry: 'Fashion & Apparel' },
+    { name: 'Arif Trading', logo: 'AT', industry: 'Electronics & Gadgets' },
+    { name: 'Diva Store BD', logo: 'DS', industry: 'Fashion & Apparel' },
+    { name: 'TechLab Bangladesh', logo: 'TL', industry: 'Electronics & Gadgets' },
+    { name: 'Fashion Point', logo: 'FP', industry: 'Fashion & Apparel' },
+    { name: 'Smart Electronics', logo: 'SE', industry: 'Electronics & Gadgets' },
+    { name: 'Globe Imports', logo: 'GI', industry: 'Home & Kitchen' },
+    { name: 'Style Zone', logo: 'SZ', industry: 'Fashion & Apparel' },
+    { name: 'Digital Dhaka', logo: 'DD', industry: 'Electronics & Gadgets' },
+    { name: 'Beauty Bazaar', logo: 'BB', industry: 'Cosmetics & Health' },
+    { name: 'Corporate Plus', logo: 'CP', industry: 'Corporate Gifts' },
+    { name: 'E-Shop BD', logo: 'EB', industry: 'E-commerce & F-commerce' },
+  ],
+  
+  INDUSTRIES: [
+    'Fashion & Apparel',
+    'Electronics & Gadgets',
+    'Home & Kitchen',
+    'Cosmetics & Health',
+    'Corporate Gifts',
+    'E-commerce & F-commerce',
+  ],
   
   // Other fallbacks
   DEFAULT_TIMEOUT: 5000,
@@ -146,6 +179,25 @@ export interface HealthResponse {
     status: string;
     hitRate: number;
   };
+}
+
+export interface ClientData {
+  id?: string;
+  name: string;
+  logo: string; // Can be initials or actual logo URL
+  logoUrl?: string; // Optional actual logo image URL
+  industry: string;
+  website?: string;
+  description?: string;
+  featured?: boolean;
+  joinedDate?: string;
+}
+
+export interface ClientsResponse {
+  clients: ClientData[];
+  industries: string[];
+  totalCount: number;
+  lastUpdated?: string;
 }
 
 // =============================================================================
