@@ -148,27 +148,27 @@ export const WhyChooseUs: React.FC = () => {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group"
             >
-              <div className="bg-white rounded-2xl p-8 shadow-soft border border-gray-100 hover:shadow-medium hover:-translate-y-2 transition-all duration-300 h-full">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-soft border border-gray-100 dark:border-gray-700 hover:shadow-medium dark:hover:shadow-xl hover:-translate-y-2 transition-all duration-300 h-full">
                 {/* Icon */}
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-brand-primary/10 text-brand-primary rounded-xl mb-6 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-brand-primary/10 dark:bg-blue-500/20 text-brand-primary dark:text-blue-400 rounded-xl mb-6 group-hover:bg-brand-primary dark:group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
                   <prop.icon className="w-8 h-8" />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-semibold text-brand-secondary mb-4 group-hover:text-brand-primary transition-colors duration-300">
+                <h3 className="text-xl font-semibold text-brand-secondary dark:text-white mb-4 group-hover:text-brand-primary dark:group-hover:text-blue-400 transition-colors duration-300">
                   {prop.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-600 leading-relaxed mb-6">
+                <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
                   {prop.description}
                 </p>
 
                 {/* Features */}
                 <ul className="space-y-2">
                   {prop.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center text-sm text-gray-500">
-                      <CheckCircle className="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <li key={featureIndex} className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                      <CheckCircle className="w-4 h-4 text-green-500 dark:text-green-400 mr-2 flex-shrink-0" />
                       {feature}
                     </li>
                   ))}
@@ -185,20 +185,20 @@ export const WhyChooseUs: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="mb-16"
         >
-          <div className="bg-gray-50 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-center text-brand-secondary mb-8">
+          <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8">
+            <h3 className="text-2xl font-bold text-center text-brand-secondary dark:text-white mb-8">
               Trusted & Certified
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {trustIndicators.map((indicator, index) => (
                 <div key={index} className="text-center">
-                  <div className="inline-flex items-center justify-center w-12 h-12 bg-brand-primary/10 text-brand-primary rounded-lg mb-3">
+                  <div className="inline-flex items-center justify-center w-12 h-12 bg-brand-primary/10 dark:bg-blue-500/20 text-brand-primary dark:text-blue-400 rounded-lg mb-3">
                     <indicator.icon className="w-6 h-6" />
                   </div>
-                  <div className="font-semibold text-brand-secondary mb-1">
+                  <div className="font-semibold text-brand-secondary dark:text-white mb-1">
                     {indicator.label}
                   </div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs text-gray-500 dark:text-gray-400">
                     {indicator.description}
                   </div>
                 </div>
@@ -214,15 +214,15 @@ export const WhyChooseUs: React.FC = () => {
           transition={{ duration: 0.6, delay: 1.0 }}
           className="mb-16"
         >
-          <h3 className="text-2xl font-bold text-center text-brand-secondary mb-8">
+          <h3 className="text-2xl font-bold text-center text-brand-secondary dark:text-white mb-8">
             China Wholesale vs Others
           </h3>
-          <div className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
               {/* Features Column */}
-              <div className="bg-gray-50 p-6 space-y-4 md:col-span-3">
-                <h4 className="font-semibold text-brand-secondary">Features</h4>
-                <div className="space-y-3 text-sm text-gray-600">
+              <div className="bg-gray-50 dark:bg-gray-700 p-6 space-y-4 md:col-span-3">
+                <h4 className="font-semibold text-brand-secondary dark:text-white">Features</h4>
+                <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300">
                   <div>Supplier Verification</div>
                   <div>Quality Control</div>
                   <div>Local Support</div>
@@ -265,8 +265,8 @@ export const WhyChooseUs: React.FC = () => {
 
               {/* Others Column */}
               <div className="p-6 space-y-4 md:col-span-3">
-                <h4 className="font-semibold text-brand-secondary">Others</h4>
-                <div className="space-y-3 text-sm text-gray-500">
+                <h4 className="font-semibold text-brand-secondary dark:text-white">Others</h4>
+                <div className="space-y-3 text-sm text-gray-500 dark:text-gray-400">
                   <div>Basic verification</div>
                   <div>Limited quality checks</div>
                   <div>Remote support only</div>
@@ -286,7 +286,7 @@ export const WhyChooseUs: React.FC = () => {
           transition={{ duration: 0.6, delay: 1.2 }}
           className="text-center"
         >
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-600 dark:text-gray-300 mb-6">
             Ready to experience the China Wholesale difference?
           </p>
           <button className="btn-primary">
