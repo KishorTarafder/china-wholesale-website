@@ -116,34 +116,7 @@ export const ClientLogos: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Statistics */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-16"
-        >
-          <div className="bg-white rounded-2xl p-8 shadow-soft border border-gray-100">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-              <div>
-                <div className="text-3xl font-bold text-brand-primary mb-2">200+</div>
-                <div className="text-gray-600">Trusted Clients</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-brand-primary mb-2">50K+</div>
-                <div className="text-gray-600">Orders Completed</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-brand-primary mb-2">15 Days</div>
-                <div className="text-gray-600">Average Delivery</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-brand-primary mb-2">99%</div>
-                <div className="text-gray-600">Satisfaction Rate</div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+
 
         {/* Testimonial Quote */}
         <motion.div
