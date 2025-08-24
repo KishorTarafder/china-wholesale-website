@@ -12,7 +12,7 @@
  * @version 1.0.0
  */
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Poppins } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import './globals.css';
@@ -33,19 +33,20 @@ const poppins = Poppins({
 
 // Website metadata for SEO
 export const metadata: Metadata = {
+  metadataBase: new URL('https://chinawholesale.com.bd'),
   title: {
     default: 'China Wholesale | Trusted China-to-Bangladesh Sourcing Partner',
     template: '%s | China Wholesale',
   },
   description: 'Your reliable partner for seamless sourcing and logistics from China to Bangladesh. We make global procurement easy, affordable, and risk-free with verified suppliers and fast delivery.',
   
-  keywords: [
-    'China sourcing Bangladesh',
-    'Product sourcing China',
-    'China to Bangladesh shipping',
-    'Import from China',
-    'Wholesale sourcing',
-    'China supplier verification',
+      keywords: [
+      'China sourcing Bangladesh',
+      'Product sourcing China',
+      'China to Bangladesh shipping',
+      'Import from China',
+      'Wholesale sourcing',
+      'China supplier verification',
     'Bangladesh import service',
     'China wholesale marketplace',
     'Taobao sourcing',
@@ -84,12 +85,6 @@ export const metadata: Metadata = {
   },
   
   // Additional metadata
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-  },
-  
   robots: {
     index: true,
     follow: true,
@@ -117,6 +112,13 @@ export const metadata: Metadata = {
     'business:contact_data:region': 'Bangladesh',
     'business:contact_data:country_name': 'Bangladesh',
   },
+};
+
+// Viewport configuration (separate from metadata)
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 /**
